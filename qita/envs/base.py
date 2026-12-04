@@ -18,6 +18,8 @@ from zoneinfo import ZoneInfo
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
+# The home directory the model sees inside every environment: a virtual path, not one on the host.
+# slopless-disable-next-line VBC-019 -- virtual home of the simulated environments, the single source of the path
 HOME = "/home/utente"
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 ROME = ZoneInfo("Europe/Rome")

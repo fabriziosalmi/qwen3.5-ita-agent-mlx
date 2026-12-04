@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import hashlib
 
-from .base import Env, ToolError, norm_path
+from .base import HOME, Env, ToolError, norm_path
 
-REPO = "/home/utente/progetti/sito"
+REPO = HOME + "/progetti/sito"
 COMMITS = [  # newest first
     ("Giulia Ferri", "2026-11-03 18:12", "Aggiorna i testi della pagina chi siamo", ["contenuti/chi-siamo.md"]),
     ("Marco Repetto", "2026-11-02 11:40", "Corregge il link al modulo di iscrizione", ["contenuti/iscrizioni.md"]),
