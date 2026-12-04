@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 
+from ..envs.base import HOME
 from ..harness.italian import is_italian
 from . import pools as P
 
@@ -77,7 +78,7 @@ def system_prompt_request(now, r, extras: list[str] | None = None) -> tuple[str,
     """The teacher prompt for a system message, and the strings the result must contain."""
     data = f"{P.WEEKDAYS[now.weekday()]} {now.day} {P.MONTHS[now.month - 1]} {now.year}"
     extra = r.choice(extras or SYSTEM_EXTRA).format(nome=r.choice(P.FIRST))
-    must = [str(now.day), P.MONTHS[now.month - 1], str(now.year), f"{now:%H:%M}".lstrip("0") if now.hour < 10 else f"{now:%H:%M}", "/home/utente"]
+    must = [str(now.day), P.MONTHS[now.month - 1], str(now.year), f"{now:%H:%M}".lstrip("0") if now.hour < 10 else f"{now:%H:%M}", HOME]
     return SYSTEM_PROMPT.format(data=data, ora=f"{now:%H:%M}", extra=extra), must
 
 

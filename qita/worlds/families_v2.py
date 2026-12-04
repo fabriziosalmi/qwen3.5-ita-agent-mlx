@@ -11,6 +11,7 @@ import random
 from collections import Counter
 from decimal import ROUND_HALF_UP, Decimal
 
+from ..envs.base import HOME
 from ..envs.itcalc import is_working
 from . import pools as P
 from .families import (ASK_WHEN, CONFIRM, ERROR_KEY, FAMILIES, NONE_WORDS, C, _iso, rel_day, task, turn)
@@ -23,7 +24,7 @@ NOTE_KEYS = ["bollo", "luce", "Chiamare", "regalo", "tagliando", "biblioteca", "
 
 
 def H(path: str) -> dict:
-    return {"path": "/home/utente/" + path}
+    return {"path": HOME + "/" + path}
 
 
 def read_any(path: str) -> list[dict]:
